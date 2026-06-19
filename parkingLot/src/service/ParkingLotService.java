@@ -105,6 +105,28 @@ public class ParkingLotService {
         return sb.toString().trim();
     }
 
+    public String displayAllFreeSlots() {
+        StringBuilder sb = new StringBuilder();
+
+        for (ParkingFloor floor : parkingLot.getFloors()) {
+            sb.append("Floor ").append(floor.getFloorNumber()).append(":\n");
+
+            for (VehicleType vehicleType : VehicleType.values()) {
+                SlotType slotType = SlotType.fromVehicleType(vehicleType);
+
+                List<Integer> freeSlots = floor.getSlots().stream()
+                        .filter(s -> s.getSlotType() == slotType && s.isAvailable())
+                        .map(ParkingSlot::getSlotNumber)
+                        .collect(Collectors.toList());
+
+                sb.append("  ").append(vehicleType)
+                        .append(": ").append(freeSlots.isEmpty() ? "No free slots" : join(freeSlots))
+                        .append("\n");
+            }
+        }
+        return sb.toString().trim();
+    }
+
     private String join(List<Integer> numbers){
         return numbers.stream().map(String::valueOf).collect(Collectors.joining(","));
     }

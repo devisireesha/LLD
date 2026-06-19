@@ -58,8 +58,17 @@ public class CommandProcessor {
     }
 
     private String display(String[] tokens) {
-        String displayType  = tokens[1];
-        VehicleType type    = VehicleType.valueOf(tokens[2]);
+        if (service == null) return "Please create a parking lot first.";
+
+        String displayType = tokens[1];
+
+        // ← check FIRST before touching tokens[2]
+        if (displayType.equals("all_free_slots")) {
+            return service.displayAllFreeSlots();
+        }
+
+        // only reach here if tokens[2] is guaranteed to exist
+        VehicleType type = VehicleType.valueOf(tokens[2]);
 
         switch (displayType) {
             case "free_count":      return service.displayFreeCount(type);

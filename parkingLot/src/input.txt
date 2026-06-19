@@ -1,0 +1,6 @@
+display all_free_slots
+create_parking_lot PR1234 2 6
+park_vehicle CAR KA-01-DB-1234 black
+display free_count CAR
+display all_free_slots
+exit
